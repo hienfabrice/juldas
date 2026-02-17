@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio professionnel de Hien Ansowin Fabrice Juldas - Ingénieur en Systèmes Embarqués et Robotique">
+    <meta name="keywords" content="systèmes embarqués, robotique, électrotechnique, automatisme, ingénieur, FST Tanger, FST Fès">
+    <title>Fabrice Hien | Ingénieur Systèmes Embarqués & Robotique</title>
+    
+    <style>
+        /* ============================================
+           VARIABLES & RESET
+        ============================================ */
+        :root {
+            --primary-dark: #0A192F;
+            --primary-blue: #1F3A8A;
+            --accent-cyan: #00B4D8;
+            --light-gray: #F3F4F6;
+            --white: #FFFFFF;
+            --text-primary: #0A192F;
+            --text-secondary: #4B5563;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --shadow-hover: rgba(0, 180, 216, 0.2);
+            --gradient-primary: linear-gradient(135deg, #1F3A8A 0%, #00B4D8 100%);
+            --gradient-dark: linear-gradient(135deg, #0A192F 0%, #1F3A8A 100%);
+            --success-green: #10B981;
+            --warning-orange: #F59E0B;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        /* ============================================
+           TYPOGRAPHY
+        ============================================ */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        
+        h1 { font-size: 3.5rem; letter-spacing: -0.02em; }
+        h2 { font-size: 2.5rem; letter-spacing: -0.01em; }
+        h3 { font-size: 1.75rem; }
+        h4 { font-size: 1.25rem; }
+        
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+        
+        /* ============================================
+           NAVIGATION
+        ============================================ */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px var(--shadow);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        nav.scrolled {
+            box-shadow: 0 4px 30px var(--shadow);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            position: relative;
+            transition: color 0.3s ease;
+            letter-spacing: 0.02em;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-cyan);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-cyan);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary-dark);
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+        
+        /* ============================================
+           HERO SECTION
+        ============================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-dark);
+            position: relative;
+            overflow: hidden;
+            padding: 6rem 2rem 4rem;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(0, 180, 216, 0.03) 2px,
+                    rgba(0, 180, 216, 0.03) 4px
+                );
+            pointer-events: none;
+        }
+        
+        .hero-content {
+            max-width: 1400px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-text h1 {
+            color: var(--white);
+            font-size: 4rem;
+            margin-bottom: 0.5rem;
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        .hero-subtitle {
+            color: var(--accent-cyan);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+        
+        .hero-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease 0.4s backwards;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            animation: fadeInUp 0.8s ease 0.6s backwards;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            letter-spacing: 0.02em;
+        }
+        
+        .btn-primary {
+            background: var(--accent-cyan);
+            color: var(--primary-dark);
+            box-shadow: 0 4px 15px rgba(0, 180, 216, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 180, 216, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeInRight 1s ease;
+        }
+        
+        .profile-image-container {
+            position: relative;
+            width: 400px;
+            height: 400px;
+        }
+        
+        .profile-image-container::before {
+            content: '';
+            position: absolute;
+            inset: -10px;
+            background: var(--gradient-primary);
+            border-radius: 20px;
+            transform: rotate(6deg);
+            z-index: -1;
+            opacity: 0.6;
+        }
+        
+        .profile-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* ============================================
+           SECTION STYLES
+        ============================================ */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--accent-cyan);
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-top: 1.5rem;
+        }
+        
+        /* ============================================
+           PROFIL SECTION
+        ============================================ */
+        .profile-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+        
+        .profile-info {
+            background: var(--light-gray);
+            padding: 3rem;
+            border-radius: 16px;
+            border-left: 4px solid var(--accent-cyan);
+        }
+        
+        .profile-info h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+        }
+        
+        .profile-info p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-cyan);
+            display: block;
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        
+        /* ============================================
+           FORMATION SECTION - 3 COLONNES
+        ============================================ */
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .education-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            border-top: 4px solid var(--accent-cyan);
+        }
+        
+        .education-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 30px var(--shadow-hover);
+        }
+        
+        .education-logo {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin: 0 auto 1.5rem;
+            display: block;
+            border-radius: 12px;
+        }
+        
+        .education-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .badge-current {
+            background: var(--warning-orange);
+            color: var(--white);
+        }
+        
+        .badge-completed {
+            background: var(--success-green);
+            color: var(--white);
+        }
+        
+        .education-degree {
+            color: var(--primary-blue);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+        
+        .education-school {
+            color: var(--text-primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+        
+        .education-date {
+            color: var(--accent-cyan);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        .education-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            text-align: center;
+        }
+        
+        /* ============================================
+           EXPÉRIENCE PROFESSIONNELLE SECTION
+        ============================================ */
+        #experience {
+            background: var(--light-gray);
+        }
+        
+        .experience-timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+        
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--accent-cyan);
+        }
+        
+        .experience-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-left: 2rem;
+        }
+        
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: -3.5rem;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            border: 4px solid var(--white);
+            box-shadow: 0 0 0 4px var(--light-gray);
+        }
+        
+        .experience-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: all 0.3s ease;
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+        
+        .experience-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 6px 30px var(--shadow-hover);
+        }
+        
+        .experience-logo {
+            width: 100%;
+            height: 120px;
+            object-fit: contain;
+            border-radius: 12px;
+            padding: 0.5rem;
+            background: var(--light-gray);
+        }
+        
+        .experience-content h3 {
+            color: var(--primary-blue);
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .experience-company {
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .experience-period {
+            color: var(--accent-cyan);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .experience-missions {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .experience-missions li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: start;
+            gap: 0.75rem;
+        }
+        
+        .experience-missions li::before {
+            content: '✓';
+            color: var(--accent-cyan);
+            font-weight: bold;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        /* ============================================
+           COMPETENCES SECTION - AVEC ICÔNES
+        ============================================ */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .skill-category {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--accent-cyan);
+            text-align: center;
+        }
+        
+        .skill-category:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 30px var(--shadow-hover);
+        }
+        
+        .skill-icon-img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            margin: 0 auto 1.5rem;
+            display: block;
+            filter: drop-shadow(0 4px 10px rgba(0, 180, 216, 0.2));
+        }
+        
+        .skill-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--white);
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 4px 15px rgba(31, 58, 138, 0.3);
+        }
+        
+        .skill-category h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .skill-list {
+            list-style: none;
+            text-align: left;
+        }
+        
+        .skill-list li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .skill-list li::before {
+            content: '▸';
+            color: var(--accent-cyan);
+            font-weight: bold;
+        }
+        
+        /* ============================================
+           PROJETS SECTION
+        ============================================ */
+        #projets {
+            background: var(--light-gray);
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .project-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: all 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 40px var(--shadow-hover);
+        }
+        
+        .project-media {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: var(--primary-dark);
+        }
+        
+        .project-media video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .project-content {
+            padding: 2rem;
+        }
+        
+        .project-title {
+            color: var(--primary-blue);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .project-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .tech-tag {
+            background: var(--light-gray);
+            color: var(--primary-blue);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        /* ============================================
+           CERTIFICATS SECTION
+        ============================================ */
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .certificate-item {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px var(--shadow);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .certificate-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px var(--shadow-hover);
+        }
+        
+        .certificate-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .certificate-label {
+            padding: 1rem;
+            text-align: center;
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+        
+        /* Modal Lightbox */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            color: var(--white);
+            font-size: 3rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .modal-close:hover {
+            color: var(--accent-cyan);
+        }
+        
+        /* ============================================
+           PRIX & RECOMPENSES SECTION
+        ============================================ */
+        #prix {
+            background: var(--light-gray);
+        }
+        
+        .awards-container {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .award-card {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 600px;
+            box-shadow: 0 8px 30px var(--shadow);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .award-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 40px var(--shadow-hover);
+        }
+        
+        .award-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+        
+        .award-title {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .award-description {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        /* ============================================
+           OUTILS TECHNIQUES SECTION
+        ============================================ */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .tool-category {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: all 0.3s ease;
+        }
+        
+        .tool-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px var(--shadow-hover);
+        }
+        
+        .tool-category h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .tool-category h3::before {
+            content: '⚙';
+            font-size: 1.5rem;
+            color: var(--accent-cyan);
+        }
+        
+        .tool-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+        
+        .tool-item {
+            background: var(--light-gray);
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .tool-item:hover {
+            background: var(--accent-cyan);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+        
+        /* ============================================
+           CONTACT SECTION
+        ============================================ */
+        #contact {
+            background: var(--gradient-dark);
+            color: var(--white);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .contact-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-10px);
+        }
+        
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+        }
+        
+        .contact-card h3 {
+            color: var(--accent-cyan);
+            margin-bottom: 1rem;
+        }
+        
+        .contact-card a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+        
+        .contact-card a:hover {
+            color: var(--accent-cyan);
+        }
+        
+        /* ============================================
+           FOOTER
+        ============================================ */
+        footer {
+            background: var(--primary-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        footer p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 0;
+        }
+        
+        /* ============================================
+           ANIMATIONS
+        ============================================ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* ============================================
+           RESPONSIVE DESIGN
+        ============================================ */
+        @media (max-width: 1024px) {
+            h1 { font-size: 3rem; }
+            h2 { font-size: 2rem; }
+            
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .profile-image-container {
+                width: 300px;
+                height: 300px;
+            }
+            
+            .profile-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .education-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .experience-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .experience-logo {
+                margin: 0 auto;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .section-title { font-size: 2rem; }
+            
+            .nav-links {
+                position: fixed;
+                right: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: var(--white);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px var(--shadow);
+                padding: 2rem 0;
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(-45deg) translate(-5px, 6px);
+            }
+            
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(45deg) translate(-5px, -6px);
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .profile-image-container {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .profile-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .education-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            section {
+                padding: 4rem 1.5rem;
+            }
+            
+            .experience-card {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 { font-size: 2rem; }
+            .section-title { font-size: 1.75rem; }
+            
+            .nav-container {
+                padding: 1rem;
+            }
+            
+            .hero {
+                padding: 5rem 1rem 3rem;
+            }
+            
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            
+            .profile-image-container {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================
+         NAVIGATION
+    ============================================ -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">M. HIEN</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#profil">Profil</a></li>
+                <li><a href="#formation">Formation</a></li>
+                <li><a href="#experience">Expérience</a></li>
+                <li><a href="#competences">Compétences</a></li>
+                <li><a href="#projets">Projets</a></li>
+                <li><a href="#certificats">Certificats</a></li>
+                <li><a href="#prix">Prix</a></li>
+                <li><a href="#outils">Outils</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         HERO SECTION
+    ============================================ -->
+    <section class="hero" id="accueil">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Hien Ansowin<br>Fabrice Juldas</h1>
+                <p class="hero-subtitle">Élève Ingénieur Systèmes Embarqués & Robotique</p>
+                <p class="hero-description">
+                    Passionné par l'innovation technologique, je conçois des solutions embarquées intelligentes 
+                    et développe des systèmes robotiques avancés pour l'industrie du futur.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary">Télécharger CV</a>
+                    <a href="#contact" class="btn btn-secondary">Me Contacter</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="profile-image-container">
+                    <img src="assets/PhotoDeProfil_Fabrice.jpeg" alt="Photo de profil de Fabrice Hien" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         PROFIL SECTION
+    ============================================ -->
+    <section id="profil">
+        <div class="section-header">
+            <h2 class="section-title">À Propos</h2>
+            <p class="section-subtitle">Découvrez mon parcours et mes aspirations professionnelles</p>
+        </div>
+        <div class="profile-content">
+            <div class="profile-info">
+                <h3>Qui suis-je ?</h3>
+                <p>
+                    Étudiant en Master Systèmes Embarqués et Robotique à la FST Fès, je me spécialise dans la conception 
+                    et le développement de solutions technologiques innovantes pour l'industrie.
+                </p>
+                <p>
+                    Mon expertise couvre l'électrotechnique, l'automatisme industriel, les systèmes embarqués 
+                    et la robotique. Je maîtrise la programmation des microcontrôleurs, la conception de circuits, 
+                    et le développement de systèmes automatisés.
+                </p>
+                <p>
+                    Rigoureux et passionné, je recherche constamment à approfondir mes connaissances et à relever 
+                    de nouveaux défis techniques dans le domaine de l'ingénierie.
+                </p>
+            </div>
+            <div class="profile-stats">
+                <div class="stat-card">
+                    <span class="stat-number">5+</span>
+                    <span class="stat-label">Projets Réalisés</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">10+</span>
+                    <span class="stat-label">Certificats</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">2</span>
+                    <span class="stat-label">Stages Industriels</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">6</span>
+                    <span class="stat-label">Domaines d'Expertise</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FORMATION SECTION - 3 COLONNES
+    ============================================ -->
+    <section id="formation">
+        <div class="section-header">
+            <h2 class="section-title">Formation</h2>
+            <p class="section-subtitle">Mon parcours académique</p>
+        </div>
+        <div class="education-grid">
+            <!-- BAC -->
+            <div class="education-card">
+                <img src="assets/logoLyceeAbbePierre.jpg" alt="Logo Lycée Abbé Pierre" class="education-logo" loading="lazy">
+                <div class="education-degree">Baccalauréat Scientifique</div>
+                <div class="education-school">Lycée Abbé Pierre</div>
+                <p class="education-date">2021</p>
+                <p class="education-description">
+                    Diplôme avec mention, spécialité Sciences de l'Ingénieur et Mathématiques.
+                </p>
+            </div>
+            
+            <!-- LICENCE -->
+            <div class="education-card">
+                <span class="education-badge badge-completed">Diplômé</span>
+                <img src="assets/logoFstTanger.jpg" alt="Logo FST Tanger" class="education-logo" loading="lazy">
+                <div class="education-degree">Licence en Génie Électrique</div>
+                <div class="education-school">FST Tanger</div>
+                <p class="education-date">2021 - 2025</p>
+                <p class="education-description">
+                    Formation solide en électrotechnique, électronique de puissance, automatisme, 
+                    systèmes embarqués et énergies renouvelables.
+                </p>
+            </div>
+            
+            <!-- MASTER -->
+            <div class="education-card">
+                <span class="education-badge badge-current">En cours</span>
+                <img src="assets/logoFstAlHoceima.jpg" alt="Logo FST Al Hoceima" class="education-logo" loading="lazy">
+                <div class="education-degree">Master Systèmes Embarqués & Robotique</div>
+                <div class="education-school">FST Al Hoceima</div>
+                <p class="education-date">2025 - 2027</p>
+                <p class="education-description">
+                    Spécialisation en systèmes embarqués temps réel, robotique mobile et industrielle, 
+                    intelligence artificielle embarquée et automatisation avancée.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         EXPÉRIENCE PROFESSIONNELLE SECTION
+    ============================================ -->
+    <section id="experience">
+        <div class="section-header">
+            <h2 class="section-title">Expérience Professionnelle</h2>
+            <p class="section-subtitle">Mon parcours en entreprise</p>
+        </div>
+        <div class="experience-timeline">
+            <!-- Expérience 1 -->
+            <div class="experience-item">
+                <div class="experience-card">
+                    <img src="assets/logoDoldosma.jpg" alt="Logo DALDOSMA" class="experience-logo" loading="lazy">
+                    <div class="experience-content">
+                        <h3>Stagiaire Maintenance</h3>
+                        <div class="experience-company">DALDOSMA Ascenseurs - Tanger</div>
+                        <p class="experience-period">Juillet - Août 2022 • Juillet - Août 2023</p>
+                        <ul class="experience-missions">
+                            <li>Maintenance préventive et corrective d'ascenseurs</li>
+                            <li>Diagnostic des pannes électriques et mécaniques</li>
+                            <li>Mise en conformité des installations de sécurité</li>
+                            <li>Optimisation des procédures de maintenance</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Expérience 2 -->
+            <div class="experience-item">
+                <div class="experience-card">
+                    <img src="assets/logoGMD.jpeg" alt="Logo GMD Metal" class="experience-logo" loading="lazy">
+                    <div class="experience-content">
+                        <h3>Stagiaire - Optimisation Énergétique</h3>
+                        <div class="experience-company">GMD Metal</div>
+                        <p class="experience-period">Mars - Juin 2025</p>
+                        <ul class="experience-missions">
+                            <li>Étude pour la réduction de la facture énergétique</li>
+                            <li>Optimisation du système d'éclairage industriel</li>
+                            <li>Réglage et optimisation des extracteurs d'air</li>
+                            <li>Optimisation de la centrale d'air comprimé</li>
+                            <li>Contribution à la stratégie énergétique globale</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         COMPETENCES SECTION - AVEC ICÔNES
+    ============================================ -->
+    <section id="competences">
+        <div class="section-header">
+            <h2 class="section-title">Compétences</h2>
+            <p class="section-subtitle">Mes domaines d'expertise technique</p>
+        </div>
+        <div class="skills-grid">
+            <!-- Conception & Simulation -->
+            <div class="skill-category">
+                <div class="skill-icon">🔧</div>
+                <h3>Conception & Simulation</h3>
+                <ul class="skill-list">
+                    <li>MultiSim</li>
+                    <li>PSIM</li>
+                    <li>MATLAB / Simulink</li>
+                    <li>Tinkercad</li>
+                </ul>
+            </div>
+            
+            <!-- Électrotechnique -->
+            <div class="skill-category">
+                <div class="skill-icon">⚡</div>
+                <h3>Électrotechnique</h3>
+                <ul class="skill-list">
+                    <li>Schémas électriques</li>
+                    <li>Analyse de circuits</li>
+                    <li>Dimensionnement</li>
+                    <li>Machines électriques</li>
+                    <li>Conversion d'énergie</li>
+                </ul>
+            </div>
+            
+            <!-- Mécanique -->
+            <div class="skill-category">
+                <div class="skill-icon">⚙️</div>
+                <h3>Mécanique</h3>
+                <ul class="skill-list">
+                    <li>Modélisation 3D</li>
+                    <li>Maintenance industrielle</li>
+                    <li>Diagnostic mécanique</li>
+                    <li>Assemblage</li>
+                </ul>
+            </div>
+            
+            <!-- Automatisme -->
+            <div class="skill-category">
+                <div class="skill-icon">🤖</div>
+                <h3>Automatisme</h3>
+                <ul class="skill-list">
+                    <li>Programmation PLC</li>
+                    <li>Langage Ladder</li>
+                    <li>Grafcet</li>
+                    <li>Régulation PID</li>
+                    <li>Systèmes SCADA</li>
+                </ul>
+            </div>
+            
+            <!-- Systèmes Embarqués -->
+            <div class="skill-category">
+                <div class="skill-icon">💻</div>
+                <h3>Systèmes Embarqués</h3>
+                <ul class="skill-list">
+                    <li>Microcontrôleurs STM32</li>
+                    <li>Cartes Arduino</li>
+                    <li>Programmation C / C++</li>
+                    <li>Protocoles SPI / I2C / UART</li>
+                    <li>Systèmes temps réel</li>
+                </ul>
+            </div>
+            
+            <!-- Robotique -->
+            <div class="skill-category">
+                <div class="skill-icon">🦾</div>
+                <h3>Robotique</h3>
+                <ul class="skill-list">
+                    <li>Cinématique robotique</li>
+                    <li>Robots mobiles</li>
+                    <li>Capteurs et actionneurs</li>
+                    <li>Vision par ordinateur</li>
+                    <li>Navigation autonome</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         PROJETS SECTION
+    ============================================ -->
+    <section id="projets">
+        <div class="section-header">
+            <h2 class="section-title">Projets</h2>
+            <p class="section-subtitle">Réalisations techniques et innovations</p>
+        </div>
+        <div class="projects-grid">
+            <!-- Projet 1 -->
+            <div class="project-card">
+                <img src="assets/parking Intelligent.jpeg" alt="Parking Intelligent" class="project-media" loading="lazy">
+                <div class="project-content">
+                    <h3 class="project-title">Parking Intelligent</h3>
+                    <p class="project-description">
+                        Système de gestion automatisée de parking utilisant des capteurs pour détecter les places 
+                        disponibles et guider les conducteurs efficacement.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Arduino</span>
+                        <span class="tech-tag">Capteurs</span>
+                        <span class="tech-tag">IoT</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Projet 2 -->
+            <div class="project-card">
+                <video class="project-media" controls preload="metadata">
+                    <source src="assets/Projet_3S.mp4" type="video/mp4">
+                    Votre navigateur ne supporte pas la vidéo.
+                </video>
+                <div class="project-content">
+                    <h3 class="project-title">Projet 3S</h3>
+                    <p class="project-description">
+                        Système embarqué complexe intégrant plusieurs modules de contrôle et de supervision 
+                        pour une application industrielle.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">STM32</span>
+                        <span class="tech-tag">C/C++</span>
+                        <span class="tech-tag">SCADA</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Projet 3 -->
+            <div class="project-card">
+                <video class="project-media" controls preload="metadata">
+                    <source src="assets/Projet_Feux tricolore.mp4" type="video/mp4">
+                    Votre navigateur ne supporte pas la vidéo.
+                </video>
+                <div class="project-content">
+                    <h3 class="project-title">Feux Tricolores Intelligents</h3>
+                    <p class="project-description">
+                        Système de régulation de trafic automatisé avec gestion intelligente des feux 
+                        basée sur la densité de circulation.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Automatisme</span>
+                        <span class="tech-tag">PLC</span>
+                        <span class="tech-tag">Grafcet</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Projet 4 -->
+            <div class="project-card">
+                <video class="project-media" controls preload="metadata">
+                    <source src="assets/Projet_JeuxDeMots.mp4" type="video/mp4">
+                    Votre navigateur ne supporte pas la vidéo.
+                </video>
+                <div class="project-content">
+                    <h3 class="project-title">Jeu de Mots Interactif</h3>
+                    <p class="project-description">
+                        Application ludique embarquée utilisant un écran LCD et des boutons pour créer 
+                        une interface de jeu interactive.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Arduino</span>
+                        <span class="tech-tag">LCD</span>
+                        <span class="tech-tag">C++</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Projet 5 -->
+            <div class="project-card">
+                <video class="project-media" controls preload="metadata">
+                    <source src="assets/Projet_poubelle_intelligente.mp4" type="video/mp4">
+                    Votre navigateur ne supporte pas la vidéo.
+                </video>
+                <div class="project-content">
+                    <h3 class="project-title">Poubelle Intelligente</h3>
+                    <p class="project-description">
+                        Système automatisé de tri des déchets utilisant des capteurs et l'intelligence 
+                        artificielle pour une gestion écologique optimale.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Robotique</span>
+                        <span class="tech-tag">IA</span>
+                        <span class="tech-tag">Capteurs</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         CERTIFICATS SECTION
+    ============================================ -->
+    <section id="certificats">
+        <div class="section-header">
+            <h2 class="section-title">Certificats & Licences</h2>
+            <p class="section-subtitle">Mes qualifications et reconnaissances professionnelles</p>
+        </div>
+        <div class="certificates-grid">
+            <!-- Attestations de Mérite -->
+            <div class="certificate-item" onclick="openModal('assets/AttestationDeMerite1.png')">
+                <img src="assets/AttestationDeMerite1.png" alt="Attestation de Mérite 1" loading="lazy">
+                <div class="certificate-label">Attestation de Mérite 1</div>
+            </div>
+            <div class="certificate-item" onclick="openModal('assets/AttestationDeMerite2.png')">
+                <img src="assets/AttestationDeMerite2.png" alt="Attestation de Mérite 2" loading="lazy">
+                <div class="certificate-label">Attestation de Mérite 2</div>
+            </div>
+            <div class="certificate-item" onclick="openModal('assets/AttestationDeMerite3.png')">
+                <img src="assets/AttestationDeMerite3.png" alt="Attestation de Mérite 3" loading="lazy">
+                <div class="certificate-label">Attestation de Mérite 3</div>
+            </div>
+            
+            <!-- Attestations de Stage -->
+            <div class="certificate-item" onclick="openModal('assets/attestationDeStage1.png')">
+                <img src="assets/attestationDeStage1.png" alt="Attestation de Stage 1" loading="lazy">
+                <div class="certificate-label">Attestation de Stage 1</div>
+            </div>
+            <div class="certificate-item" onclick="openModal('assets/attestationDeStage2.png')">
+                <img src="assets/attestationDeStage2.png" alt="Attestation de Stage 2" loading="lazy">
+                <div class="certificate-label">Attestation de Stage 2</div>
+            </div>
+            
+            <!-- Attestations d'Appréciation -->
+            <div class="certificate-item" onclick="openModal('assets/attestationDappreciation1.png')">
+                <img src="assets/attestationDappreciation1.png" alt="Attestation d'Appréciation 1" loading="lazy">
+                <div class="certificate-label">Attestation d'Appréciation 1</div>
+            </div>
+            <div class="certificate-item" onclick="openModal('assets/attestationDappreciation2.png')">
+                <img src="assets/attestationDappreciation2.png" alt="Attestation d'Appréciation 2" loading="lazy">
+                <div class="certificate-label">Attestation d'Appréciation 2</div>
+            </div>
+            <div class="certificate-item" onclick="openModal('assets/attestationDappreciation3.png')">
+                <img src="assets/attestationDappreciation3.png" alt="Attestation d'Appréciation 3" loading="lazy">
+                <div class="certificate-label">Attestation d'Appréciation 3</div>
+            </div>
+            
+            <!-- Lettres de Recommandation -->
+            <div class="certificate-item" onclick="openModal('assets/LettreDeRecommandation1.png')">
+                <img src="assets/LettreDeRecommandation1.png" alt="Lettre de Recommandation 1" loading="lazy">
+                <div class="certificate-label">Lettre de Recommandation 1</div>
+            </div>
+            <div class="certificate-item" onclick="openModal('assets/LettreDeRecommandation2.png')">
+                <img src="assets/LettreDeRecommandation2.png" alt="Lettre de Recommandation 2" loading="lazy">
+                <div class="certificate-label">Lettre de Recommandation 2</div>
+            </div>
+            <div class="certificate-item" onclick="openModal('assets/LettreDeRecommandation3.png')">
+                <img src="assets/LettreDeRecommandation3.png" alt="Lettre de Recommandation 3" loading="lazy">
+                <div class="certificate-label">Lettre de Recommandation 3</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Modal Lightbox -->
+    <div id="certificateModal" class="modal" onclick="closeModal()">
+        <span class="modal-close">&times;</span>
+        <img class="modal-content" id="modalImage" alt="Certificat en grand format">
+    </div>
+
+    <!-- ============================================
+         PRIX & RECOMPENSES SECTION
+    ============================================ -->
+    <section id="prix">
+        <div class="section-header">
+            <h2 class="section-title">Prix & Récompenses</h2>
+            <p class="section-subtitle">Distinctions et reconnaissances académiques</p>
+        </div>
+        <div class="awards-container">
+            <div class="award-card">
+                <img src="assets/RecompenseImageFabrice.jpg" alt="Récompense Fabrice" class="award-image" loading="lazy">
+                <h3 class="award-title">Distinction d'Excellence</h3>
+                <p class="award-description">
+                    Récompensé pour l'excellence académique et l'engagement exceptionnel dans les projets 
+                    d'ingénierie et de recherche en systèmes embarqués et robotique.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         OUTILS TECHNIQUES SECTION
+    ============================================ -->
+    <section id="outils">
+        <div class="section-header">
+            <h2 class="section-title">Outils Techniques</h2>
+            <p class="section-subtitle">Technologies et logiciels maîtrisés</p>
+        </div>
+        <div class="tools-grid">
+            <div class="tool-category">
+                <h3>Langages de Programmation</h3>
+                <div class="tool-items">
+                    <span class="tool-item">C</span>
+                    <span class="tool-item">C++</span>
+                    <span class="tool-item">Python</span>
+                    <span class="tool-item">MATLAB</span>
+                </div>
+            </div>
+            <div class="tool-category">
+                <h3>Logiciels & Environnements</h3>
+                <div class="tool-items">
+                    <span class="tool-item">Proteus</span>
+                    <span class="tool-item">TIA Portal</span>
+                    <span class="tool-item">SolidWorks</span>
+                    <span class="tool-item">LabVIEW</span>
+                    <span class="tool-item">STM32CubeIDE</span>
+                    <span class="tool-item">MultiSim</span>
+                    <span class="tool-item">PSIM</span>
+                    <span class="tool-item">Tinkercad</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         CONTACT SECTION
+    ============================================ -->
+    <section id="contact">
+        <div class="section-header">
+            <h2 class="section-title" style="color: white;">Contact</h2>
+            <p class="section-subtitle" style="color: rgba(255, 255, 255, 0.8);">
+                N'hésitez pas à me contacter pour toute opportunité ou collaboration
+            </p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-icon">📱</div>
+                <h3>WhatsApp</h3>
+                <a href="https://wa.me/212691461928" target="_blank" rel="noopener noreferrer">+212 691-461928</a>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">✉️</div>
+                <h3>Email</h3>
+                <a href="mailto:ansowinhien@gmail.com">ansowinhien@gmail.com</a>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">💼</div>
+                <h3>LinkedIn</h3>
+                <a href="https://www.linkedin.com/in/ansowin-fabrice-juldas-hien-58023223a" target="_blank" rel="noopener noreferrer">Voir mon profil</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+    ============================================ -->
+    <footer>
+        <p>&copy; 2025 Hien Ansowin Fabrice Juldas. Tous droits réservés.</p>
+    </footer>
+
+    <!-- ============================================
+         JAVASCRIPT
+    ============================================ -->
+    <script>
+        // Navigation Scroll Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', function() {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Modal Functions
+        function openModal(imageSrc) {
+            const modal = document.getElementById('certificateModal');
+            const modalImg = document.getElementById('modalImage');
+            modal.classList.add('active');
+            modalImg.src = imageSrc;
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('certificateModal');
+            modal.classList.remove('active');
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Smooth scroll animation for sections
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all major sections
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+
+        // Add animation to cards on scroll
+        const cards = document.querySelectorAll('.education-card, .skill-category, .project-card, .certificate-item, .experience-card');
+        cards.forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = `opacity 0.5s ease ${index * 0.1}s, transform 0.5s ease ${index * 0.1}s`;
+        });
+
+        const cardObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        cards.forEach(card => cardObserver.observe(card));
+    </script>
+</body>
+</html>
